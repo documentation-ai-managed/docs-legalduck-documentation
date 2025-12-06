@@ -1,0 +1,122 @@
+---
+title: Contract Analysis
+description: Analyze contracts with AI-powered risk assessment and insights
+---
+
+## Overview of Contract Analysis
+
+LegalDuck's contract analysis tool uses sophisticated AI algorithms to review contracts for risks, obligations, and opportunities. By processing natural language and understanding legal concepts, our system provides comprehensive insights that would take human reviewers hours or days to uncover.
+
+<Columns cols={3}>
+  <Card title="Risk Assessment" icon="alert-triangle" href="#risks">
+    Identify potential legal risks and unfavorable terms.
+  </Card>
+  <Card title="Obligation Extraction" icon="clipboard-list" href="#obligations">
+    Extract all parties' obligations and responsibilities.
+  </Card>
+  <Card title="Comparison Tools" icon="bar-chart" href="#comparison">
+    Compare contract versions and identify changes.
+  </Card>
+</Columns>
+
+## Uploading and Analyzing Contracts
+
+Get started with contract analysis in just a few simple steps.
+
+<Steps>
+  <Step title="Upload Document" icon="upload">Upload your contract file (PDF, Word, or text format).</Step>
+  <Step title="Select Analysis Type" icon="settings">Choose the type of analysis you need (risk, obligations, etc.).</Step>
+  <Step title="AI Processing" icon="cpu">Our AI analyzes the document and generates insights.</Step>
+  <Step title="Review Results" icon="eye">Review the analysis results and flagged items.</Step>
+</Steps>
+
+<Tabs>
+  <Tab title="Risk Analysis" icon="alert-circle">
+    <Callout kind="danger">High-risk clauses are highlighted in red for immediate attention.</Callout>
+    
+    Our system identifies:
+    - Unfavorable payment terms
+    - Excessive liability clauses
+    - Ambiguous language
+    - Missing protections
+    
+    <CodeGroup tabs="Python,cURL">
+      ````python
+import legaledge
+
+analyzer = legaledge.ContractAnalyzer('YOUR_API_KEY')
+result = analyzer.analyze_risks('path/to/contract.pdf')
+for risk in result.high_risks:
+    print(f"{risk.severity}: {risk.description}")
+````
+      ````bash
+curl -X POST \
+  https://api.legaledge.com/v1/analyze/risks \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: multipart/form-data" \
+  -F "file=@contract.pdf"
+````
+    </CodeGroup>
+  </Tab>
+  <Tab title="Obligation Mapping" icon="check-square">
+    Extract and organize all contractual obligations.
+    
+    <Expandable title="Obligation Categories" default-open="true">
+      - Payment obligations
+      - Performance requirements
+      - Confidentiality duties
+      - Termination conditions
+    </Expandable>
+  </Tab>
+  <Tab title="Clause Comparison" icon="git-compare">
+    Compare different versions of the same contract.
+    
+    <Steps>
+      <Step title="Upload Versions" icon="upload">Upload the original and revised contracts.</Step>
+      <Step title="AI Comparison" icon="search">Let AI identify additions, deletions, and modifications.</Step>
+      <Step title="Review Changes" icon="eye">Review highlighted changes with explanations.</Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Advanced Analysis Features
+
+Beyond basic risk assessment, LegalDuck offers specialized analysis tools.
+
+<ExpandableGroup>
+  <Expandable title="Regulatory Compliance" default-open="false">
+    Check contracts against specific regulatory requirements (GDPR, CCPA, etc.).
+  </Expandable>
+  <Expandable title="Financial Impact Analysis" default-open="false">
+    Estimate the financial implications of contract terms.
+  </Expandable>
+  <Expandable title="Negotiation Insights" default-open="false">
+    Get suggestions for negotiating better terms.
+  </Expandable>
+</ExpandableGroup>
+
+## Integration with Document Creation
+
+Use analysis results to inform document creation.
+
+<Callout kind="tip">Import risk findings directly into new contract templates to address issues proactively.</Callout>
+
+## Best Practices for Contract Analysis
+
+To maximize the value of contract analysis:
+
+- Analyze contracts early in the review process
+- Combine AI analysis with human expertise
+- Use the insights to guide negotiation strategies
+- Maintain analysis reports for future reference
+- Regularly update analysis parameters based on your organization's needs
+
+| Analysis Type | Best For | Processing Time |
+|---------------|----------|-----------------|
+| Quick Scan | Initial review | `<30 seconds` |
+| Full Analysis | Comprehensive review | `2-5 minutes` |
+| Comparative | Version differences | `1-3 minutes` |
+
+<Expandable title="Custom Analysis Rules" default-open="false">
+  Configure custom rules for industry-specific or organization-specific requirements.
+</Expandable>

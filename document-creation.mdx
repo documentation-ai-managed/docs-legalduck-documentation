@@ -1,0 +1,108 @@
+---
+title: Document Creation
+description: Create legal documents using LegalDuck's AI-powered tools
+---
+
+## Introduction to AI-Powered Document Creation
+
+LegalDuck's document creation feature leverages advanced AI to generate professional legal documents quickly and accurately. By analyzing vast amounts of legal precedents and templates, our system produces documents that are not only comprehensive but also tailored to your specific needs.
+
+<Columns cols={2}>
+  <Card title="Template Library" icon="book-open" href="#templates">
+    Access hundreds of pre-built legal document templates.
+  </Card>
+  <Card title="Custom Generation" icon="edit" href="#custom">
+    Create bespoke documents with AI assistance.
+  </Card>
+</Columns>
+
+## Using Templates
+
+Our extensive template library covers everything from simple contracts to complex corporate documents.
+
+<Steps>
+  <Step title="Select Category" icon="folder">Choose the type of document you need from our categorized library.</Step>
+  <Step title="Customize Fields" icon="settings">Fill in the required information and customize as needed.</Step>
+  <Step title="AI Enhancement" icon="sparkles">Let our AI suggest improvements and ensure legal accuracy.</Step>
+  <Step title="Download" icon="download">Export the final document in your preferred format.</Step>
+</Steps>
+
+<Tabs>
+  <Tab title="Contracts" icon="file-text">
+    Generate various types of contracts including service agreements, NDAs, and employment contracts.
+    
+    <CodeGroup tabs="Python,Node.js">
+      ````python
+from legaledge import DocumentCreator
+
+creator = DocumentCreator(api_key='YOUR_API_KEY')
+contract = creator.create_contract(
+    template='service_agreement',
+    parties={'client': 'ABC Corp', 'provider': 'XYZ Services'},
+    terms={'duration': '2 years', 'payment': '$50,000'}
+)
+print(contract.content)
+````
+      ````javascript
+const { DocumentCreator } = require('legaledge');
+
+const creator = new DocumentCreator({ apiKey: 'YOUR_API_KEY' });
+const contract = await creator.createContract({
+  template: 'service_agreement',
+  parties: { client: 'ABC Corp', provider: 'XYZ Services' },
+  terms: { duration: '2 years', payment: '$50,000' }
+});
+console.log(contract.content);
+````
+    </CodeGroup>
+  </Tab>
+  <Tab title="Corporate Documents" icon="building">
+    Create bylaws, shareholder agreements, and other corporate governance documents.
+  </Tab>
+  <Tab title="Litigation Documents" icon="scale">
+    Generate pleadings, motions, and other court documents.
+  </Tab>
+</Tabs>
+
+## Custom Document Creation
+
+For documents that don't fit standard templates, our AI can help create custom content.
+
+<Expandable title="AI Writing Assistant" default-open="true">
+  Describe what you need in plain language, and our AI will generate appropriate legal text.
+  
+  For example: "Create a termination clause for a software license agreement that allows termination for breach with 30 days notice."
+</Expandable>
+
+<Callout kind="info">Always review AI-generated content with a qualified attorney before use.</Callout>
+
+## Document Formatting and Export
+
+LegalDuck supports multiple output formats to fit your workflow.
+
+| Format | Description | Use Case |
+|--------|-------------|----------|
+| PDF | Professional layout | Client delivery, court filing |
+| Word | Editable format | Further customization |
+| HTML | Web-ready | Integration with web applications |
+
+<ExpandableGroup>
+  <Expandable title="PDF Customization" default-open="false">
+    Add watermarks, page numbers, and custom headers to PDF exports.
+  </Expandable>
+  <Expandable title="Version Control" default-open="false">
+    Track changes and maintain version history for all documents.
+  </Expandable>
+</ExpandableGroup>
+
+## Best Practices
+
+To get the most out of LegalDuck's document creation features:
+
+- Start with the most specific template available
+- Provide detailed information in the input fields
+- Use the AI suggestions to improve document quality
+- Always have documents reviewed by legal professionals
+- Maintain backups of important documents
+
+<Callout kind="tip">Save frequently used document configurations as templates for future use.</Callout>

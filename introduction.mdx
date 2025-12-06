@@ -1,0 +1,99 @@
+---
+title: Introduction
+description: Overview of LegalDuck and its core capabilities
+---
+
+## Getting Started
+
+LegalDuck simplifies the complex world of law through advanced AI technology, providing an intuitive platform for creating legal documents, analyzing contracts, and performing markup reviews. Whether you're a solo practitioner, in-house counsel, or part of a large firm, LegalDuck empowers you to work smarter and faster. Our AI-driven tools reduce the time spent on routine legal tasks, allowing you to focus on high-value strategic work. The platform embodies 'The Smarter Way To Legal' by combining cutting-edge machine learning with user-friendly interfaces.
+
+<Columns cols={3}>
+  <Card title="Document Creation" icon="file-text" href="#document-creation">
+    Generate professional legal documents with AI assistance.
+  </Card>
+  <Card title="Contract Analysis" icon="search" href="#contract-analysis">
+    Analyze contracts for risks and opportunities instantly.
+  </Card>
+  <Card title="Markup Review" icon="edit" href="#markup-review">
+    Review and annotate legal documents with precision.
+  </Card>
+</Columns>
+
+## Key Features
+
+LegalDuck offers a comprehensive suite of tools designed for modern legal professionals. Our platform integrates seamlessly with existing workflows, providing real-time insights and automated processing. With features like intelligent document generation, risk assessment algorithms, and collaborative markup tools, LegalDuck transforms how legal work is done.
+
+<Tabs>
+  <Tab title="AI-Powered Creation" icon="sparkles">
+    <Callout kind="info">Our AI analyzes thousands of legal documents to generate accurate, customized content.</Callout>
+    
+    Use our intuitive interface to create contracts, agreements, and other legal documents. The system suggests clauses based on your inputs and ensures compliance with relevant laws.
+    
+    <Steps>
+      <Step title="Select Template" icon="file">
+        Choose from our extensive library of legal document templates.
+      </Step>
+      <Step title="Input Details" icon="keyboard">
+        Provide specific information about parties, terms, and conditions.
+      </Step>
+      <Step title="AI Generation" icon="cpu">
+        Let our AI generate the document with appropriate legal language.
+      </Step>
+      <Step title="Review & Edit" icon="check-circle">
+        Review the generated document and make any necessary adjustments.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Contract Intelligence" icon="brain">
+    <Expandable title="Risk Assessment" default-open="true">
+      Our advanced algorithms identify potential risks in contracts, highlighting unfavorable terms and suggesting improvements.
+      
+      <CodeGroup tabs="Python,JavaScript">
+        ````python
+import legaledge
+
+contract = legaledge.Contract('path/to/contract.pdf')
+risks = contract.analyze_risks()
+print(risks)
+````
+        ````javascript
+const legaledge = require('legaledge');
+
+const contract = new legaledge.Contract('path/to/contract.pdf');
+contract.analyzeRisks().then(risks => {
+  console.log(risks);
+});
+````
+      </CodeGroup>
+    </Expandable>
+    
+    <Expandable title="Clause Extraction" default-open="false">
+      Automatically extract key clauses and terms from documents for quick reference.
+    </Expandable>
+  </Tab>
+  <Tab title="Collaborative Markup" icon="users">
+    Enable team collaboration with real-time markup and annotation tools.
+    
+    <Callout kind="tip">Invite colleagues to review documents simultaneously for faster turnaround times.</Callout>
+  </Tab>
+</Tabs>
+
+## Why Choose LegalDuck?
+
+LegalDuck stands out in the legal technology space with its commitment to accuracy, ease of use, and continuous innovation. Our platform is built by legal professionals for legal professionals, ensuring that every feature serves a real-world need. With robust security measures, compliance with data protection regulations, and 24/7 support, LegalDuck provides peace of mind alongside powerful functionality.
+
+| Feature | LegalDuck | Traditional Methods |
+|---------|-----------|-------------------|
+| Document Creation | `<5 minutes` | Hours to days |
+| Risk Analysis | Instant AI-powered | Manual review |
+| Collaboration | Real-time | Email chains |
+| Compliance | Built-in checks | Separate verification |
+
+<ExpandableGroup>
+  <Expandable title="Security & Compliance" default-open="false">
+    LegalDuck employs enterprise-grade security with end-to-end encryption, SOC 2 compliance, and GDPR adherence. All data is stored securely and never used for training AI models without explicit consent.
+  </Expandable>
+  <Expandable title="Integration Options" default-open="false">
+    Connect LegalDuck with your existing tools including document management systems, CRM platforms, and case management software through our comprehensive API.
+  </Expandable>
+</ExpandableGroup>

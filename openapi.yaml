@@ -1,0 +1,182 @@
+openapi: '3.0.0'
+info:
+  version: 1.0.0
+  title: LegalDuck API
+  license:
+    name: MIT
+servers:
+  - url: https://api.legaledge.com/v1
+paths:
+  /documents:
+    get:
+      summary: List all legal documents in the system
+      operationId: listDocuments
+      parameters:
+        - name: limit
+          in: query
+          description: How many items to return at one time (max 100)
+          required: false
+          schema:
+            type: integer
+            format: int32
+      responses:
+        200:
+          description: A paginated array of legal documents
+          headers:
+            x-next:
+              description: A link to the next page of responses
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Documents'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Create a new legal document using AI assistance
+      operationId: createDocument
+      responses:
+        201:
+          description: Document creation successful
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /documents/{documentId}:
+    get:
+      summary: Retrieve details of a specific legal document
+      operationId: getDocument
+      parameters:
+        - name: documentId
+          in: path
+          required: true
+          description: The unique identifier of the document to retrieve
+          schema:
+            type: string
+      responses:
+        200:
+          description: Detailed information about the requested legal document
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Documents'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    put:
+      summary: Update an existing legal document with new information
+      operationId: updateDocument
+      responses:
+        200:
+          description: Document update completed successfully
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    delete:
+      summary: Remove a legal document from the system
+      operationId: deleteDocument
+      responses:
+        204:
+          description: Document successfully deleted
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /contracts:
+    get:
+      summary: List all contracts available for analysis
+      operationId: listContracts
+      parameters:
+        - name: status
+          in: query
+          description: Filter contracts by their current status
+          required: false
+          schema:
+            type: string
+            enum: [draft, active, expired]
+      responses:
+        200:
+          description: A list of contracts with their current status and metadata
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Contracts'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Upload and analyze a new contract document
+      operationId: createContract
+      responses:
+        201:
+          description: Contract uploaded and analysis initiated
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  schemas:
+    Document:
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        type:
+          type: string
+    Documents:
+      type: array
+      items:
+        $ref: '#/components/schemas/Document'
+    Contract:
+      required:
+        - id
+        - title
+      properties:
+        id:
+          type: integer
+          format: int64
+        title:
+          type: string
+        status:
+          type: string
+        analysis:
+          type: object
+    Contracts:
+      type: array
+      items:
+        $ref: '#/components/schemas/Contract'
+    Error:
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: integer
+          format: int32
+        message:
+          type: string

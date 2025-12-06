@@ -1,0 +1,110 @@
+---
+title: Authentication
+description: Learn how to authenticate with the LegalDuck API
+---
+
+## Overview
+
+Authentication is the first step to accessing LegalDuck's powerful AI-driven legal tools. Our platform uses secure API keys to ensure that only authorized users can access sensitive legal data and perform document operations. This guide will walk you through obtaining and using your API key effectively.
+
+<Steps>
+  <Step title="Create Account" icon="user-plus">
+    Sign up for a LegalDuck account at our dashboard.
+  </Step>
+  <Step title="Generate API Key" icon="key">
+    Navigate to the API settings section and create a new API key.
+  </Step>
+  <Step title="Secure Storage" icon="shield">
+    Store your API key securely - never expose it in client-side code.
+  </Step>
+  <Step title="Include in Requests" icon="send">
+    Add the API key to your request headers for authentication.
+  </Step>
+</Steps>
+
+## API Key Management
+
+Managing your API keys properly is crucial for maintaining security. LegalDuck provides tools to create, rotate, and revoke keys as needed.
+
+<Tabs>
+  <Tab title="Creating Keys" icon="plus">
+    <Callout kind="info">You can create multiple API keys for different applications or environments.</Callout>
+    
+    <CodeGroup tabs="cURL,Python">
+      ````bash
+curl -X POST \
+  https://api.legaledge.com/v1/keys \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Production Key", "permissions": ["read", "write"]}'
+````
+      ````python
+import requests
+
+response = requests.post(
+    'https://api.legaledge.com/v1/keys',
+    headers={
+        'Authorization': f'Bearer {YOUR_API_KEY}',
+        'Content-Type': 'application/json'
+    },
+    json={
+        'name': 'Production Key',
+        'permissions': ['read', 'write']
+    }
+)
+print(response.json())
+````
+    </CodeGroup>
+  </Tab>
+  <Tab title="Rotating Keys" icon="refresh-cw">
+    Regularly rotate your API keys to enhance security.
+    
+    <Steps>
+      <Step title="Generate New Key" icon="key">Create a new API key with the same permissions.</Step>
+      <Step title="Update Applications" icon="settings">Update all your applications to use the new key.</Step>
+      <Step title="Revoke Old Key" icon="trash-2">Revoke the old key after confirming the new one works.</Step>
+    </Steps>
+  </Tab>
+  <Tab title="Key Permissions" icon="lock">
+    Control what each key can access with granular permissions.
+    
+    Available permissions include:
+    - `read`: View documents and analyses
+    - `write`: Create and modify documents
+    - `admin`: Manage team access and billing
+  </Tab>
+</Tabs>
+
+## Security Best Practices
+
+Following these practices will help keep your LegalDuck integration secure and compliant.
+
+<Callout kind="danger">Never commit API keys to version control or share them publicly.</Callout>
+
+<ExpandableGroup>
+  <Expandable title="Environment Variables" default-open="true">
+    Store API keys as environment variables rather than hardcoding them.
+    
+    ```bash
+export LEGALEDGE_API_KEY="your_api_key_here"
+```
+  </Expandable>
+  <Expandable title="Rate Limiting" default-open="false">
+    Be aware of API rate limits and implement proper retry logic in your applications.
+  </Expandable>
+  <Expandable title="Webhook Verification" default-open="false">
+    Verify webhook signatures to ensure requests come from LegalDuck.
+  </Expandable>
+</ExpandableGroup>
+
+## Troubleshooting
+
+If you're having authentication issues, check these common problems first.
+
+| Issue | Solution |
+|-------|----------|
+| 401 Unauthorized | Verify your API key is correct and hasn't expired |
+| 403 Forbidden | Check that your key has the required permissions |
+| Rate limit exceeded | Implement exponential backoff in your requests |
+
+<Callout kind="tip">Enable logging in your application to capture authentication errors for easier debugging.</Callout>
